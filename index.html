@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+  <meta name="description" content="Интерактивный каталог фильмов">
+  <title>КИНОТЕКА — каталог фильмов</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">К</span> КИНОТЕКА</a>
+    <nav><a href="#catalog">Каталог</a><button id="favorites-nav" class="nav-button">Избранное <span
+          id="favorites-nav-count">0</span></button></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="overline">ВАША ЛИЧНАЯ КИНОПОДБОРКА</p>
+        <h1>Истории, которые<br><span>остаются с вами.</span></h1>
+        <p class="hero-description">Исследуйте коллекцию анимационных фильмов Studio Ghibli, находите интересное и
+          сохраняйте любимое.</p><a class="primary-link" href="#catalog">Смотреть каталог <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="art-caption">CINEMA<br>COLLECTION / 01</div>
+      </div>
+    </section>
+    <section id="catalog" class="catalog-section">
+      <div class="section-top">
+        <div>
+          <p class="overline">ОТКРОЙТЕ ДЛЯ СЕБЯ</p>
+          <h2>Каталог фильмов</h2>
+        </div>
+        <p id="result-count" class="result-count">Загрузка каталога…</p>
+      </div>
+      <div class="toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search"
+            placeholder="Поиск по названию…" autocomplete="off"></label><label class="select-wrap"><span
+            class="sr-only">Сортировка</span><select id="sort-select">
+            <option value="title-asc">По названию А—Я</option>
+            <option value="title-desc">По названию Я—А</option>
+            <option value="year-asc">Сначала старые</option>
+            <option value="year-desc">Сначала новые</option>
+            <option value="score-desc">По рейтингу</option>
+          </select></label><label class="select-wrap"><span class="sr-only">Категория</span><select id="genre-select">
+            <option value="all">Все категории</option>
+          </select></label><button id="reset-button" class="quiet-button">Сбросить</button></div>
+      <div id="status-area" class="status-area" role="status" aria-live="polite">
+        <div class="loading"><span class="spinner"></span>Загружаем фильмы…</div>
+      </div>
+      <div id="movie-grid" class="movie-grid"></div>
+      <div class="catalog-bottom"><button id="show-more" class="secondary-button" hidden>Показать ещё</button></div>
+    </section>
+    <section id="favorites-section" class="favorites-section">
+      <div class="section-top">
+        <div>
+          <p class="overline">СОХРАНЁННОЕ</p>
+          <h2>Моё избранное</h2>
+        </div>
+        <p id="favorites-count" class="result-count">0 фильмов</p>
+      </div>
+      <div id="favorites-grid" class="movie-grid favorites-grid"></div>
+    </section>
+  </main>
+  <footer><span class="brand"><span class="brand-mark">К</span> КИНОТЕКА</span><span>Учебный проект · Данные: Studio
+      Ghibli API</span></footer>
+  <dialog id="movie-dialog" class="movie-dialog"><button id="dialog-close" class="dialog-close"
+      aria-label="Закрыть">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+
+</html>
