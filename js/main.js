@@ -94,8 +94,11 @@ function updateCatalog() {
   resultCount.textContent = `Найдено: ${filtered.length}`;
   showMoreButton.hidden = filtered.length <= visibleLimit;
   if (!filtered.length) {
+    grid.classList.add("is-empty");
     renderEmpty(grid, "По вашему запросу ничего не найдено. Измените поиск или сбросьте фильтры.");
-  }
+  } else {
+    grid.classList.remove("is-empty");
+}
 }
 
 function updateFavorites() {
@@ -194,6 +197,7 @@ genreSelect.addEventListener("change", () => {
   visibleLimit = 8;
   updateCatalog();
 });
+
 resetButton.addEventListener("click", () => {
   searchInput.value = "";
   sortSelect.value = "title-asc";
@@ -201,13 +205,16 @@ resetButton.addEventListener("click", () => {
   visibleLimit = 8;
   updateCatalog();
 });
+
 showMoreButton.addEventListener("click", () => {
   visibleLimit += 8;
   updateCatalog();
 });
+
 favoritesNav.addEventListener("click", () => {
   favoritesSection.scrollIntoView({ behavior: "smooth" });
 });
+
 $("#dialog-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
