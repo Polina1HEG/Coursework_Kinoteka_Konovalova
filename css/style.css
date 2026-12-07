@@ -412,6 +412,9 @@ h2 {
   font-size: 13px;
   text-align: center;
   background: #192633;
+  box-sizing: border-box;
+  width: 100%;
+  
 }
 
 .spinner {
@@ -930,4 +933,8 @@ footer .brand-mark {
   margin: 0;
   color: #e2e9ee;
   font-size: 13px;
+}
+
+.movie-grid.is-empty {
+    display: block;
 }
